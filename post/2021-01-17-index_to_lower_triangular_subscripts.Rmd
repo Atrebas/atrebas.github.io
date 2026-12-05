@@ -1,6 +1,7 @@
 ---
 title: "Convert a linear index to lower triangular subscripts"
 author: "Atrebas"
+thumbnail: "/images/matrix4x4.png"
 date: "2021-01-17"
 summary: In this post, I present a way to convert a linear index to lower triangular subscripts, _i.e._ row and column number in a triangular matrix. The proposed functions work for different numbering directions (rowwise, colwise, and diagwise), including or excluding the diagonal.   
 output:

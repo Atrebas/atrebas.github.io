@@ -1,6 +1,7 @@
 ---
 title: "Self-studying Python and Machine Learning: 2018 in review"
 author: "Atrebas"
+thumbnail: "/images/thumbs/learning_post.png"
 date: "2019-01-15"
 summary: Both for personal interest and professional development, I started to learn Python and machine learning concepts. This article summarizes my 2018 learning path.   
 categories: ["R"]

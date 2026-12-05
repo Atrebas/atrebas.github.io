@@ -1,6 +1,7 @@
 ---
 title: "A data.table and dplyr tour"
 author: "Atrebas"
+thumbnail: "/images/data.table.png"
 date: "2019-03-03"
 summary: data.table and dplyr are two R packages that both aim at an easier and more efficient manipulation of data frames. This article shows how they can be used to execute common data munging tasks. The commands are presented side-by-side to facilitate the comparison.   
 output:
@@ -120,6 +121,7 @@ this document is independently [available](https://github.com/Atrebas/atrebas.gi
 <div style="text-align: center;"><input type='button' id='hideshow' value='Show the outputs'></div>
 
 ### Update
+- _2026-12-05_: This page is no longer maintained. Vincent Arel-Bundock has written [an updated and extended comparison](https://arelbundock.com/posts/dt_tb_df/index.html) of data.table, dplyr, base, polars, and pandas. Interested readers are therefore invited to check his work for a more up-to-date resource.  
 - _2020-07-26_: Update with data.table_1.13.0 (`fcase()`, functions in `.SDcols`) and dplyr_1.0.0 (`across()`, `relocate()`, ...). 'Superseded' dplyr code has been commented and will probably be removed in the future.    
 - _2019-06-22_: Coding style improved (thanks to @tylerburleigh for pointing that out). Some data.table expressions with `by` reordered and indented to better highlight the similarity with dplyr. Minor comments and improvements.  
 

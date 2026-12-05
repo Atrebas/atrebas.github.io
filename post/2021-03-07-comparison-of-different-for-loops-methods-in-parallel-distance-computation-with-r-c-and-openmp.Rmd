@@ -1,6 +1,7 @@
 ---
 title: Comparison of different for loops methods in parallel distance computation with R, C, and OpenMP
 author: "Atrebas"
+thumbnail: "/images/thumbs/benchmark_post.png"
 date: "2021-03-07"
 summary: Based on the formulas presented in my previous article, I evaluate looping strategies in a parallel distance computation. A classic nested loop approach is compared to a single loop approach based on a linear index used to compute the indices of the rows being evaluated.   
 output:

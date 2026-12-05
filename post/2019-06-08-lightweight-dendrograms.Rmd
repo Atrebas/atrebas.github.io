@@ -1,6 +1,7 @@
 ---
 title: "Dendrograms in R, a lightweight approach"
 author: "Atrebas"
+thumbnail: "/images/thumbs/dendro_post.png"
 date: '2019-06-08'
 summary: I wanted a "lightweight" and flexible ggplot2-based solution to draw dendrograms, in particular with the possibility to highlight clusters using different branch colors. I finally ended up writing a small set of functions, using ggdendro and ggplot2 only.
 categories: ["R", "visualization"]

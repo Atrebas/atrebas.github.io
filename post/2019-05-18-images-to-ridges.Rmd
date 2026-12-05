@@ -1,6 +1,7 @@
 ---
 title: "Turning images into ridgeline plots"
 author: "Atrebas"
+thumbnail: "/images/thumbs/ridgeline_post.png"
 date: "2019-05-18"
 summary: I was wondering what images turned into ridgeline plots would look like. This post illustrates some experiments performed with ggplot2 and ggridges.     
 output:

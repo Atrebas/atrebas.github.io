@@ -1,6 +1,7 @@
 ---
 title: "Learning Japanese with data.table and ggplot2"
 author: "Atrebas"
+thumbnail: "/images/thumbs/kana_post.png"
 date: "2019-06-16"
 summary: This post is about drawing hiragana and katakana tables using R, data.table, and ggplot2. The objective was to better illustrate the rules that underlie these two Japanese writing systems.
 categories: ["R", "visualization", "japanese"]

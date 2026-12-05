@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en-us">
+    <head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+		<title>data.table, I still love you &middot; Home</title>
+
+		
+  		<link rel="stylesheet" href="/css/style.css">
+		<link rel="stylesheet" href="/css/fonts.css">
+		<link rel="stylesheet" href="/css/thumbnails.css">
+		
+		<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+		<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+		<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+		
+		<link href="" rel="alternate" type="application/rss+xml" title="Home" />
+
+                
+                <link rel="stylesheet" href="/css/github-gist.css" rel="stylesheet" id="theme-stylesheet">
+                <script src="/js/highlight.pack.js"></script>
+                <script>hljs.initHighlightingOnLoad();</script>
+	</head>
+
+    <body>
+        		<nav class="nav">
+			<div class="nav-container">
+				<a href="/">
+					<h2 class="nav-title">Home</h2>
+				</a>
+				<ul>
+    
+    
+    <li><a href="/about">About</a></li>
+    <li><a href="/">Posts</a></li>
+</ul>
+			</div>
+		</nav>
+
+        
+
+<main>
+	<div class="post">
+		<div class="post-info">
+    <span>Written by</span>
+        Atrebas
+        <br>
+        <span>on&nbsp;</span><time datetime="2026-12-05 00:00:00 &#43;0000 UTC">December 5, 2026</time>
+</div>
+		<h1 class="post-title">data.table, I still love you</h1>
+<div class="post-line"></div>
+
+		
+
+		<p>My blog has been rather quiet these past five years, but one thing hasn’t changed: data.table, I still love you.</p>
+<p>Most, if not all, of the posts published on this blog use data.table, and in my daily job, <code>library(data.table)</code> is always, deliberately, the first line of code I write.</p>
+<p>I have already written about why I think data.table is great <a href="https://atrebas.github.io/post/2020-06-17-datatable-introduction/#to-infinity-and-beyond">here</a>, so I won’t repeat myself.</p>
+<p>But, as an experiment, I ran the code from my <a href="https://atrebas.github.io/post/2019-03-03-datatable-dplyr/">data.table and dplyr tour</a><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> written six years ago (R 3.6.3, data.table 1.13.0) in my current R setup (R 4.6.2, data.table 1.18.6.1). This code covers most of the common data munging tasks and runs like a charm six years later. No error, no deprecation message, everything just works<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup> (see the <a href="#appendix-rerunning-the-2020-code">code below</a>). That, to me, illustrates one of data.table’s greatest strengths: <strong>reliability</strong>.</p>
+<p>This is not by chance. Stability is a key part of data.table’s philosophy. Behind the scenes, though, a lot has changed:</p>
+<ul>
+<li><a href="https://github.com/Rdatatable/data.table/blob/master/GOVERNANCE.md">Governance</a> has been formalized: the project’s scope and principles are now written down.</li>
+<li>New <a href="https://github.com/Rdatatable/data.table/graphs/contributors?from=2024-09-14">contributors</a> have joined the project, following in the footsteps of Matt Dowle and Arun Srinivasan, bringing a diverse set of expertise, extending the package’s features, and making it more robust.</li>
+<li>Special attention has been given to data.table internals, with work from <a href="https://events.digital-research.academy/event/109/contributions/398/attachments/172/381/growable_vectors_useR2026.pdf">Benjamin Schwendinger</a> and <a href="https://rdatatable-community.github.io/The-Raft/posts/2025-01-13-non-api-use/">Ivan Krylov</a>, making it compliant with R’s C API, including the new resizable-vector API.</li>
+<li>data.table is now <a href="https://numfocus.org/project/data-table">an official fiscally sponsored project of NumFOCUS</a>, alongside Fortran-lang, Bokeh, and conda, recognizing the importance of data.table in the data science ecosystem.</li>
+</ul>
+<p>Not too bad for a 20-year-old R package! Yes, <a href="https://cran.r-project.org/src/contrib/Archive/data.table/">data.table 1.0 hit CRAN on April 15th, 2006</a> and turned 20 this year (see <a href="https://data-table-raft.netlify.app/posts/2026-04-15-happy_birthday-toby_hocking/">Toby Hocking’s post</a> for more details).</p>
+<p>While there are now new players in town like <a href="https://duckdb.org/">DuckDB</a>, <a href="https://pola.rs/">Polars</a>, or <a href="https://fastverse.org/collapse/">collapse</a>, data.table still fits my needs, faithfully and efficiently. I’m glad to see it still actively maintained and extended. Thank you to everyone involved.</p>
+<p>On a final note, I first heard about the Julia programming language in 2012, in an article by John Myles White entitled “<a href="https://www.johnmyleswhite.com/notebook/2012/03/31/julia-i-love-you/">Julia, I love you</a>”. At that time, which is roughly when I started using data.table, Julia was heralded as the new gold standard for scientific computing, and how slow R could be was a recurring argument. I’ve never used Julia, for no particular reason, but the title stuck in my mind and inspired the title of this post.</p>
+<p>Happy data.tabling!</p>
+<br>
+<section class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1" role="doc-endnote">
+<p>It is worth mentioning that Vincent Arel-Bundock has written <a href="https://arelbundock.com/posts/dt_tb_df/index.html">an updated and extended comparison</a> of data.table, dplyr, base, Polars, and pandas. <a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2" role="doc-endnote">
+<p>To be fair, the sole difference is a more detailed warning from <code>dcast()</code>. <a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</section>
+<br>
+<h2 id="appendix-rerunning-the-2020-code">Appendix: rerunning the 2020 code</h2>
+<p>The script below downloads the R code of the tour (as last updated in July 2020), keeps the data.table chunks (dropping the dplyr ones), and runs it.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-r" data-lang="r"><span style="color:#a6e22e">library</span>(data.table)
+
+url <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">paste0</span>(<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">https://raw.githubusercontent.com/Atrebas/&#34;</span>,
+              <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">atrebas.github.io/master/post/2019-03-03-datatable-dplyr.R&#34;</span>)
+
+lines    <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">readLines</span>(url)
+is_chunk <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">grepl</span>(<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">^#+[[:space:]]*@knitr[[:space:]]&#34;</span>, lines)
+start    <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">which</span>(is_chunk)[1]
+lines    <span style="color:#f92672">&lt;-</span> lines[start<span style="color:#f92672">:</span><span style="color:#a6e22e">length</span>(lines)]
+is_chunk <span style="color:#f92672">&lt;-</span> is_chunk[start<span style="color:#f92672">:</span><span style="color:#a6e22e">length</span>(is_chunk)]
+
+chunk_names <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">sub</span>(<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">^#+[[:space:]]*@knitr[[:space:]]+&#34;</span>, <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">&#34;</span>, lines[is_chunk])
+chunk_sizes <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">diff</span>(<span style="color:#a6e22e">c</span>(<span style="color:#a6e22e">which</span>(is_chunk), <span style="color:#a6e22e">length</span>(lines) <span style="color:#f92672">+</span> <span style="color:#ae81ff">1L</span>))
+
+code <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">data.table</span>(chunk <span style="color:#f92672">=</span> <span style="color:#a6e22e">rep</span>(chunk_names, chunk_sizes),
+                   line  <span style="color:#f92672">=</span> lines)
+code <span style="color:#f92672">&lt;-</span> code[<span style="color:#f92672">!</span>is_chunk]
+
+<span style="color:#75715e"># keep the data.table chunks (.1) and the shared ones, drop dplyr (.2);</span>
+<span style="color:#75715e"># chain2.1 uses the magrittr pipe, which is not loaded here</span>
+excluded <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">c</span>(<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">chain2.1&#34;</span>)
+dt_code  <span style="color:#f92672">&lt;-</span> code[<span style="color:#f92672">!</span><span style="color:#a6e22e">grepl</span>(<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">\\.2$&#34;</span>, chunk) <span style="color:#f92672">&amp;</span> <span style="color:#f92672">!</span>chunk <span style="color:#f92672">%chin%</span> excluded]
+
+<span style="color:#75715e"># DF.* files are written by the dplyr chunks, which are filtered out</span>
+dt_code<span style="color:#a6e22e">[grepl</span>(<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">^file.remove&#34;</span>, line),
+        line <span style="color:#f92672">:</span><span style="color:#f92672">=</span> <span style="color:#a6e22e">gsub</span>(<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">, \&#34;DF\\.(csv|txt)\&#34;&#34;</span>, <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">&#34;</span>, line)]
+
+<span style="color:#a6e22e">writeLines</span>(dt_code[, <span style="color:#a6e22e">paste0</span>(<span style="color:#a6e22e">c</span>(<span style="color:#a6e22e">paste</span>(<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">##&#34;</span>, .BY<span style="color:#f92672">$</span>chunk), line), collapse <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">\n&#34;</span>),
+                   by <span style="color:#f92672">=</span> chunk]<span style="color:#f92672">$</span>V1,
+           <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">datatable_tour.R&#34;</span>)
+
+<span style="color:#a6e22e">source</span>(<span style="color:#e6db74">&#34;</span><span style="color:#e6db74">datatable_tour.R&#34;</span>, echo <span style="color:#f92672">=</span> <span style="color:#66d9ef">TRUE</span>)
+</code></pre></div><details>
+<summary>Show the output</summary>
+<pre><code>
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+
+&gt; library(data.table)
+
+&gt; set.seed(1)
+
+&gt; DT &lt;- data.table(V1 = rep(c(1, 2), 5)[-10], V2 = 1:9, 
++     V3 = c(0.5, 1, 1.5), V4 = rep(LETTERS[1:3], 3))
+
+&gt; class(DT)
+[1] "data.table" "data.frame"
+
+&gt; DT
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     1   0.5      A
+2:     2     2   1.0      B
+3:     1     3   1.5      C
+4:     2     4   0.5      A
+5:     1     5   1.0      B
+6:     2     6   1.5      C
+7:     1     7   0.5      A
+8:     2     8   1.0      B
+9:     1     9   1.5      C
+
+&gt; DT[3:4, ]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     3   1.5      C
+2:     2     4   0.5      A
+
+&gt; DT[3:4]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     3   1.5      C
+2:     2     4   0.5      A
+
+&gt; DT[!3:7, ]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     1   0.5      A
+2:     2     2   1.0      B
+3:     2     8   1.0      B
+4:     1     9   1.5      C
+
+&gt; DT[-(3:7)]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     1   0.5      A
+2:     2     2   1.0      B
+3:     2     8   1.0      B
+4:     1     9   1.5      C
+
+&gt; DT[V2 &gt; 5]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     2     6   1.5      C
+2:     1     7   0.5      A
+3:     2     8   1.0      B
+4:     1     9   1.5      C
+
+&gt; DT[V4 %chin% c("A", "C")]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     1   0.5      A
+2:     1     3   1.5      C
+3:     2     4   0.5      A
+4:     2     6   1.5      C
+5:     1     7   0.5      A
+6:     1     9   1.5      C
+
+&gt; DT[V1 == 1 &amp; V4 == "A"]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     1   0.5      A
+2:     1     7   0.5      A
+
+&gt; unique(DT)
+Indices: &lt;V4&gt;, &lt;V4__V1&gt;
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     1   0.5      A
+2:     2     2   1.0      B
+3:     1     3   1.5      C
+4:     2     4   0.5      A
+5:     1     5   1.0      B
+6:     2     6   1.5      C
+7:     1     7   0.5      A
+8:     2     8   1.0      B
+9:     1     9   1.5      C
+
+&gt; unique(DT, by = c("V1", "V4"))
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     1   0.5      A
+2:     2     2   1.0      B
+3:     1     3   1.5      C
+4:     2     4   0.5      A
+5:     1     5   1.0      B
+6:     2     6   1.5      C
+
+&gt; na.omit(DT, cols = 1:4)
+Indices: &lt;V4&gt;, &lt;V4__V1&gt;
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     1   0.5      A
+2:     2     2   1.0      B
+3:     1     3   1.5      C
+4:     2     4   0.5      A
+5:     1     5   1.0      B
+6:     2     6   1.5      C
+7:     1     7   0.5      A
+8:     2     8   1.0      B
+9:     1     9   1.5      C
+
+&gt; DT[sample(.N, 3)]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     9   1.5      C
+2:     2     4   0.5      A
+3:     1     7   0.5      A
+
+&gt; DT[sample(.N, .N/2)]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     1   0.5      A
+2:     2     2   1.0      B
+3:     1     5   1.0      B
+4:     1     3   1.5      C
+
+&gt; DT[frankv(-V1, ties.method = "dense") &lt; 2]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     2     2   1.0      B
+2:     2     4   0.5      A
+3:     2     6   1.5      C
+4:     2     8   1.0      B
+
+&gt; DT[V4 %like% "^B"]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     2     2     1      B
+2:     1     5     1      B
+3:     2     8     1      B
+
+&gt; DT[V2 %between% c(3, 5)]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     3   1.5      C
+2:     2     4   0.5      A
+3:     1     5   1.0      B
+
+&gt; DT[data.table::between(V2, 3, 5, incbounds = FALSE)]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     2     4   0.5      A
+
+&gt; DT[V2 %inrange% list(-1:1, 1:3)]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     1   0.5      A
+2:     2     2   1.0      B
+3:     1     3   1.5      C
+
+&gt; DT[order(V3)]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     1   0.5      A
+2:     2     4   0.5      A
+3:     1     7   0.5      A
+4:     2     2   1.0      B
+5:     1     5   1.0      B
+6:     2     8   1.0      B
+7:     1     3   1.5      C
+8:     2     6   1.5      C
+9:     1     9   1.5      C
+
+&gt; DT[order(-V3)]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     3   1.5      C
+2:     2     6   1.5      C
+3:     1     9   1.5      C
+4:     2     2   1.0      B
+5:     1     5   1.0      B
+6:     2     8   1.0      B
+7:     1     1   0.5      A
+8:     2     4   0.5      A
+9:     1     7   0.5      A
+
+&gt; DT[order(V1, -V2)]
+      V1    V2    V3     V4
+   &lt;int&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     9   1.5      C
+2:     1     7   0.5      A
+3:     1     5   1.0      B
+4:     1     3   1.5      C
+5:     1     1   0.5      A
+6:     2     8   1.0      B
+7:     2     6   1.5      C
+8:     2     4   0.5      A
+9:     2     2   1.0      B
+
+&gt; DT[[3]]
+[1] 0.5 1.0 1.5 0.5 1.0 1.5 0.5 1.0 1.5
+
+&gt; DT[, 3]
+      V3
+   &lt;num&gt;
+1:   0.5
+2:   1.0
+3:   1.5
+4:   0.5
+5:   1.0
+6:   1.5
+7:   0.5
+8:   1.0
+9:   1.5
+
+&gt; DT[, list(V2)]
+      V2
+   &lt;int&gt;
+1:     1
+2:     2
+3:     3
+4:     4
+5:     5
+6:     6
+7:     7
+8:     8
+9:     9
+
+&gt; DT[, .(V2)]
+      V2
+   &lt;int&gt;
+1:     1
+2:     2
+3:     3
+4:     4
+5:     5
+6:     6
+7:     7
+8:     8
+9:     9
+
+&gt; DT[, "V2"]
+      V2
+   &lt;int&gt;
+1:     1
+2:     2
+3:     3
+4:     4
+5:     5
+6:     6
+7:     7
+8:     8
+9:     9
+
+&gt; DT[, V2]
+[1] 1 2 3 4 5 6 7 8 9
+
+&gt; DT[["V2"]]
+[1] 1 2 3 4 5 6 7 8 9
+
+&gt; DT[, .(V2, V3, V4)]
+      V2    V3     V4
+   &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1   0.5      A
+2:     2   1.0      B
+3:     3   1.5      C
+4:     4   0.5      A
+5:     5   1.0      B
+6:     6   1.5      C
+7:     7   0.5      A
+8:     8   1.0      B
+9:     9   1.5      C
+
+&gt; DT[, list(V2, V3, V4)]
+      V2    V3     V4
+   &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1   0.5      A
+2:     2   1.0      B
+3:     3   1.5      C
+4:     4   0.5      A
+5:     5   1.0      B
+6:     6   1.5      C
+7:     7   0.5      A
+8:     8   1.0      B
+9:     9   1.5      C
+
+&gt; DT[, V2:V4]
+      V2    V3     V4
+   &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1   0.5      A
+2:     2   1.0      B
+3:     3   1.5      C
+4:     4   0.5      A
+5:     5   1.0      B
+6:     6   1.5      C
+7:     7   0.5      A
+8:     8   1.0      B
+9:     9   1.5      C
+
+&gt; DT[, !c("V2", "V3")]
+      V1     V4
+   &lt;int&gt; &lt;char&gt;
+1:     1      A
+2:     2      B
+3:     1      C
+4:     2      A
+5:     1      B
+6:     2      C
+7:     1      A
+8:     2      B
+9:     1      C
+
+&gt; cols &lt;- c("V2", "V3")
+
+&gt; DT[, ..cols]
+      V2    V3
+   &lt;int&gt; &lt;num&gt;
+1:     1   0.5
+2:     2   1.0
+3:     3   1.5
+4:     4   0.5
+5:     5   1.0
+6:     6   1.5
+7:     7   0.5
+8:     8   1.0
+9:     9   1.5
+
+&gt; DT[, !..cols]
+      V1     V4
+   &lt;int&gt; &lt;char&gt;
+1:     1      A
+2:     2      B
+3:     1      C
+4:     2      A
+5:     1      B
+6:     2      C
+7:     1      A
+8:     2      B
+9:     1      C
+
+&gt; cols &lt;- paste0("V", 1:2)
+
+&gt; cols &lt;- union("V4", names(DT))
+
+&gt; cols &lt;- grep("V", names(DT))
+
+&gt; cols &lt;- grep("3$", names(DT))
+
+&gt; cols &lt;- grep(".2", names(DT))
+
+&gt; cols &lt;- grep("^V1|X$", names(DT))
+
+&gt; cols &lt;- grep("^(?!V2)", names(DT), perl = TRUE)
+
+&gt; DT[, ..cols]
+      V1    V3     V4
+   &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1   0.5      A
+2:     2   1.0      B
+3:     1   1.5      C
+4:     2   0.5      A
+5:     1   1.0      B
+6:     2   1.5      C
+7:     1   0.5      A
+8:     2   1.0      B
+9:     1   1.5      C
+
+&gt; DT[, sum(V1)]
+[1] 13
+
+&gt; DT[, .(sum(V1))]
+      V1
+   &lt;int&gt;
+1:    13
+
+&gt; DT[, .(sumV1 = sum(V1))]
+   sumV1
+   &lt;int&gt;
+1:    13
+
+&gt; DT[, .(sum(V1), sd(V3))]
+      V1        V2
+   &lt;int&gt;     &lt;num&gt;
+1:    13 0.4330127
+
+&gt; DT[, .(sumv1 = sum(V1), sdv3 = sd(V3))]
+   sumv1      sdv3
+   &lt;int&gt;     &lt;num&gt;
+1:    13 0.4330127
+
+&gt; DT[1:4, sum(V1)]
+[1] 6
+
+&gt; DT[, data.table::first(V3)]
+[1] 0.5
+
+&gt; DT[, data.table::last(V3)]
+[1] 1.5
+
+&gt; DT[5, V3]
+[1] 1
+
+&gt; DT[, uniqueN(V4)]
+[1] 3
+
+&gt; uniqueN(DT)
+[1] 9
+
+&gt; DT[, `:=`(V1, V1^2)]
+
+&gt; DT
+Index: &lt;V4&gt;
+      V1    V2    V3     V4
+   &lt;num&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;
+1:     1     1   0.5      A
+2:     4     2   1.0      B
+3:     1     3   1.5      C
+4:     4     4   0.5      A
+5:     1     5   1.0      B
+6:     4     6   1.5      C
+7:     1     7   0.5      A
+8:     4     8   1.0      B
+9:     1     9   1.5      C
+
+&gt; DT[, `:=`(v5, log(V1))][]
+Index: &lt;V4&gt;
+      V1    V2    V3     V4       v5
+   &lt;num&gt; &lt;int&gt; &lt;num&gt; &lt;char&gt;    &lt;num&gt;
+1:     1     1   0.5      A 0.000000
+2:     4     2   1.0      B 1.386294
+3:     1     3   1.5      C 0.000000
+4:     4     4   0.5      A 1.386294
+5:     1     5   1.0      B 0.000000
+6:     4     6   1.5      C 1.386294
+7:     1     7   0.5      A 0.000000
+8:     4     8   1.0      B 1.386294
+9:     1     9   1.5      C 0.000000
+
+&gt; DT[, `:=`(c("v6", "v7"), .(sqrt(V1), "X"))]
+
+&gt; DT[, `:=`(v6 = sqrt(V1), v7 = "X")]
+
+&gt; DT[, .(v8 = V3 + 1)]
+      v8
+   &lt;num&gt;
+1:   1.5
+2:   2.0
+3:   2.5
+4:   1.5
+5:   2.0
+6:   2.5
+7:   1.5
+8:   2.0
+9:   2.5
+
+&gt; DT[, `:=`(v5, NULL)]
+
+&gt; DT[, `:=`(c("v6", "v7"), NULL)]
+
+&gt; cols &lt;- c("V3")
+
+&gt; DT[, `:=`((cols), NULL)]
+
+&gt; DT[V2 &lt; 4, `:=`(V2, 0)]
+
+&gt; DT
+Index: &lt;V4&gt;
+      V1    V2     V4
+   &lt;num&gt; &lt;int&gt; &lt;char&gt;
+1:     1     0      A
+2:     4     0      B
+3:     1     0      C
+4:     4     4      A
+5:     1     5      B
+6:     4     6      C
+7:     1     7      A
+8:     4     8      B
+9:     1     9      C
+
+&gt; DT[, .(sumV2 = sum(V2)), by = "V4"]
+       V4 sumV2
+   &lt;char&gt; &lt;int&gt;
+1:      A    11
+2:      B    13
+3:      C    15
+
+&gt; DT[, by = V4, .(sumV2 = sum(V2))]
+       V4 sumV2
+   &lt;char&gt; &lt;int&gt;
+1:      A    11
+2:      B    13
+3:      C    15
+
+&gt; DT[, keyby = .(V4, V1), .(sumV2 = sum(V2))]
+Key: &lt;V4, V1&gt;
+       V4    V1 sumV2
+   &lt;char&gt; &lt;num&gt; &lt;int&gt;
+1:      A     1     7
+2:      A     4     4
+3:      B     1     5
+4:      B     4     8
+5:      C     1     9
+6:      C     4     6
+
+&gt; DT[, by = tolower(V4), .(sumV1 = sum(V1))]
+   tolower sumV1
+    &lt;char&gt; &lt;num&gt;
+1:       a     6
+2:       b     9
+3:       c     6
+
+&gt; DT[, keyby = .(abc = tolower(V4)), .(sumV1 = sum(V1))]
+Key: &lt;abc&gt;
+      abc sumV1
+   &lt;char&gt; &lt;num&gt;
+1:      a     6
+2:      b     9
+3:      c     6
+
+&gt; DT[, keyby = V4 == "A", sum(V1)]
+Key: &lt;V4&gt;
+       V4    V1
+   &lt;lgcl&gt; &lt;num&gt;
+1:  FALSE    15
+2:   TRUE     6
+
+&gt; DT[1:5, .(sumV1 = sum(V1)), by = V4]
+       V4 sumV1
+   &lt;char&gt; &lt;num&gt;
+1:      A     5
+2:      B     5
+3:      C     1
+
+&gt; DT[, .N, by = V4]
+       V4     N
+   &lt;char&gt; &lt;int&gt;
+1:      A     3
+2:      B     3
+3:      C     3
+
+&gt; DT[, `:=`(n, .N), by = V1][]
+Index: &lt;V4&gt;
+      V1    V2     V4     n
+   &lt;num&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt;
+1:     1     0      A     5
+2:     4     0      B     4
+3:     1     0      C     5
+4:     4     4      A     4
+5:     1     5      B     5
+6:     4     6      C     4
+7:     1     7      A     5
+8:     4     8      B     4
+9:     1     9      C     5
+
+&gt; DT[, `:=`(n, NULL)]
+
+&gt; DT[, data.table::first(V2), by = V4]
+       V4    V1
+   &lt;char&gt; &lt;int&gt;
+1:      A     0
+2:      B     0
+3:      C     0
+
+&gt; DT[, data.table::last(V2), by = V4]
+       V4    V1
+   &lt;char&gt; &lt;int&gt;
+1:      A     7
+2:      B     8
+3:      C     9
+
+&gt; DT[, V2[2], by = V4]
+       V4    V1
+   &lt;char&gt; &lt;int&gt;
+1:      A     4
+2:      B     5
+3:      C     6
+
+&gt; DT[, lapply(.SD, max)]
+      V1    V2     V4
+   &lt;num&gt; &lt;int&gt; &lt;char&gt;
+1:     4     9      C
+
+&gt; DT[, lapply(.SD, mean), .SDcols = c("V1", "V2")]
+         V1       V2
+      &lt;num&gt;    &lt;num&gt;
+1: 2.333333 4.333333
+
+&gt; DT[, by = V4, lapply(.SD, mean), .SDcols = c("V1", 
++     "V2")]
+       V4    V1       V2
+   &lt;char&gt; &lt;num&gt;    &lt;num&gt;
+1:      A     2 3.666667
+2:      B     3 4.333333
+3:      C     2 5.000000
+
+&gt; DT[, by = V4, lapply(.SD, mean), .SDcols = patterns("V1|V2|Z0")]
+       V4    V1       V2
+   &lt;char&gt; &lt;num&gt;    &lt;num&gt;
+1:      A     2 3.666667
+2:      B     3 4.333333
+3:      C     2 5.000000
+
+&gt; DT[, by = V4, c(lapply(.SD, sum), lapply(.SD, mean))]
+       V4    V1    V2    V1       V2
+   &lt;char&gt; &lt;num&gt; &lt;int&gt; &lt;num&gt;    &lt;num&gt;
+1:      A     6    11     2 3.666667
+2:      B     9    13     3 4.333333
+3:      C     6    15     2 5.000000
+
+&gt; DT[, lapply(.SD, mean), .SDcols = is.numeric]
+         V1       V2
+      &lt;num&gt;    &lt;num&gt;
+1: 2.333333 4.333333
+
+&gt; foo &lt;- function(x) {
++     is.numeric(x) &amp;&amp; mean(x) &gt; 3
++ }
+
+&gt; DT[, lapply(.SD, mean), .SDcols = foo]
+         V2
+      &lt;num&gt;
+1: 4.333333
+
+&gt; DT[, lapply(.SD, rev)]
+      V1    V2     V4
+   &lt;num&gt; &lt;int&gt; &lt;char&gt;
+1:     1     9      C
+2:     4     8      B
+3:     1     7      A
+4:     4     6      C
+5:     1     5      B
+6:     4     4      A
+7:     1     0      C
+8:     4     0      B
+9:     1     0      A
+
+&gt; DT[, lapply(.SD, sqrt), .SDcols = V1:V2]
+      V1       V2
+   &lt;num&gt;    &lt;num&gt;
+1:     1 0.000000
+2:     2 0.000000
+3:     1 0.000000
+4:     2 2.000000
+5:     1 2.236068
+6:     2 2.449490
+7:     1 2.645751
+8:     2 2.828427
+9:     1 3.000000
+
+&gt; DT[, lapply(.SD, exp), .SDcols = !"V4"]
+          V1         V2
+       &lt;num&gt;      &lt;num&gt;
+1:  2.718282    1.00000
+2: 54.598150    1.00000
+3:  2.718282    1.00000
+4: 54.598150   54.59815
+5:  2.718282  148.41316
+6: 54.598150  403.42879
+7:  2.718282 1096.63316
+8: 54.598150 2980.95799
+9:  2.718282 8103.08393
+
+&gt; DT[, `:=`(c("V1", "V2"), lapply(.SD, sqrt)), .SDcols = c("V1", 
++     "V2")]
+
+&gt; cols &lt;- setdiff(names(DT), "V4")
+
+&gt; DT[, `:=`((cols), lapply(.SD, "^", 2)), .SDcols = cols]
+
+&gt; DT
+Index: &lt;V4&gt;
+      V1    V2     V4
+   &lt;num&gt; &lt;num&gt; &lt;char&gt;
+1:     1     0      A
+2:     4     0      B
+3:     1     0      C
+4:     4     4      A
+5:     1     5      B
+6:     4     6      C
+7:     1     7      A
+8:     4     8      B
+9:     1     9      C
+
+&gt; DT[, .SD - 1, .SDcols = is.numeric]
+      V1    V2
+   &lt;num&gt; &lt;num&gt;
+1:     0    -1
+2:     3    -1
+3:     0    -1
+4:     3     3
+5:     0     4
+6:     3     5
+7:     0     6
+8:     3     7
+9:     0     8
+
+&gt; DT
+Index: &lt;V4&gt;
+      V1    V2     V4
+   &lt;num&gt; &lt;num&gt; &lt;char&gt;
+1:     1     0      A
+2:     4     0      B
+3:     1     0      C
+4:     4     4      A
+5:     1     5      B
+6:     4     6      C
+7:     1     7      A
+8:     4     8      B
+9:     1     9      C
+
+&gt; DT[, `:=`((cols), lapply(.SD, as.integer)), .SDcols = is.numeric]
+
+&gt; DT[, by = V4, .(V1[1:2], "X")]
+       V4    V1     V2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1      X
+2:      A     4      X
+3:      B     4      X
+4:      B     1      X
+5:      C     1      X
+6:      C     4      X
+
+&gt; DT[, {
++     print(V1)
++     print(summary(V1))
++     x &lt;- V1 + sum(V2)
++     .(A = 1:.N, B = x)
++ }]
+[1] 1 4 1 4 1 4 1 4 1
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  1.000   1.000   1.000   2.333   4.000   4.000 
+       A     B
+   &lt;int&gt; &lt;int&gt;
+1:     1    39
+2:     2    42
+3:     3    39
+4:     4    42
+5:     5    39
+6:     6    42
+7:     7    39
+8:     8    42
+9:     9    39
+
+&gt; DT[, by = V4, .(V1sum = sum(V1))][V1sum &gt; 5]
+       V4 V1sum
+   &lt;char&gt; &lt;int&gt;
+1:      A     6
+2:      B     9
+3:      C     6
+
+&gt; setkey(DT, V4)
+
+&gt; setindex(DT, V4)
+
+&gt; DT
+Key: &lt;V4&gt;
+Index: &lt;V4&gt;
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     1     0      A
+2:     4     4      A
+3:     1     7      A
+4:     4     0      B
+5:     1     5      B
+6:     4     8      B
+7:     1     0      C
+8:     4     5      C
+9:     1     9      C
+
+&gt; DT["A", on = "V4"]
+Key: &lt;V4&gt;
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     1     0      A
+2:     4     4      A
+3:     1     7      A
+
+&gt; DT[c("A", "C"), on = .(V4)]
+Key: &lt;V4&gt;
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     1     0      A
+2:     4     4      A
+3:     1     7      A
+4:     1     0      C
+5:     4     5      C
+6:     1     9      C
+
+&gt; DT["B", on = "V4", mult = "first"]
+Key: &lt;V4&gt;
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     4     0      B
+
+&gt; DT[c("B", "C"), on = "V4", mult = "first"]
+Key: &lt;V4&gt;
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     4     0      B
+2:     1     0      C
+
+&gt; DT["A", on = "V4", mult = "last"]
+Key: &lt;V4&gt;
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     1     7      A
+
+&gt; DT[c("A", "D"), on = "V4", nomatch = NA]
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     1     0      A
+2:     4     4      A
+3:     1     7      A
+4:    NA    NA      D
+
+&gt; DT[c("A", "D"), on = "V4", nomatch = 0]
+Key: &lt;V4&gt;
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     1     0      A
+2:     4     4      A
+3:     1     7      A
+
+&gt; DT[c("A", "C"), sum(V1), on = "V4"]
+[1] 12
+
+&gt; DT["A", `:=`(V1, 0), on = "V4"]
+
+&gt; DT
+Key: &lt;V4&gt;
+Index: &lt;V4&gt;
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     0     0      A
+2:     0     4      A
+3:     0     7      A
+4:     4     0      B
+5:     1     5      B
+6:     4     8      B
+7:     1     0      C
+8:     4     5      C
+9:     1     9      C
+
+&gt; DT[!"B", sum(V1), on = "V4", by = .EACHI]
+Key: &lt;V4&gt;
+       V4    V1
+   &lt;char&gt; &lt;int&gt;
+1:      A     0
+2:      C     6
+
+&gt; DT[V4 != "B", by = V4, sum(V1)]
+Key: &lt;V4&gt;
+       V4    V1
+   &lt;char&gt; &lt;int&gt;
+1:      A     0
+2:      C     6
+
+&gt; setkey(DT, V4, V1)
+
+&gt; setindex(DT, V4, V1)
+
+&gt; DT
+Key: &lt;V4, V1&gt;
+Index: &lt;V4__V1&gt;
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     0     0      A
+2:     0     4      A
+3:     0     7      A
+4:     1     5      B
+5:     4     0      B
+6:     4     8      B
+7:     1     0      C
+8:     1     9      C
+9:     4     5      C
+
+&gt; DT[.("C", 1), on = .(V4, V1)]
+Key: &lt;V4, V1&gt;
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     1     0      C
+2:     1     9      C
+
+&gt; DT[.(c("B", "C"), 1), on = .(V4, V1)]
+Key: &lt;V4, V1&gt;
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     1     5      B
+2:     1     0      C
+3:     1     9      C
+
+&gt; DT[.(c("B", "C"), 1), on = .(V4, V1), which = TRUE]
+[1] 4 7 8
+
+&gt; setkey(DT, NULL)
+
+&gt; setindex(DT, NULL)
+
+&gt; DT
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     0     0      A
+2:     0     4      A
+3:     0     7      A
+4:     1     5      B
+5:     4     0      B
+6:     4     8      B
+7:     1     0      C
+8:     1     9      C
+9:     4     5      C
+
+&gt; set(DT, i = 1, j = 2, value = 3)
+
+&gt; DT
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     0     3      A
+2:     0     4      A
+3:     0     7      A
+4:     1     5      B
+5:     4     0      B
+6:     4     8      B
+7:     1     0      C
+8:     1     9      C
+9:     4     5      C
+
+&gt; setorder(DT, V4, -V1)
+
+&gt; setorderv(DT, c("V4", "V1"), c(1, -1))
+
+&gt; setnames(DT, old = "V2", new = "v2")
+
+&gt; setnames(DT, old = -(c(1, 3)), new = "V2")
+
+&gt; DT
+      V1    V2     V4
+   &lt;int&gt; &lt;int&gt; &lt;char&gt;
+1:     0     3      A
+2:     0     4      A
+3:     0     7      A
+4:     4     0      B
+5:     4     8      B
+6:     1     5      B
+7:     4     5      C
+8:     1     0      C
+9:     1     9      C
+
+&gt; setcolorder(DT, c("V4", "V1", "V2"))
+
+&gt; DT
+       V4    V1    V2
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      A     0     3
+2:      A     0     4
+3:      A     0     7
+4:      B     4     0
+5:      B     4     8
+6:      B     1     5
+7:      C     4     5
+8:      C     1     0
+9:      C     1     9
+
+&gt; DT[, .SD[1], by = V4]
+       V4    V1    V2
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      A     0     3
+2:      B     4     0
+3:      C     4     5
+
+&gt; DT[, .SD[c(1, .N)], by = V4]
+       V4    V1    V2
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      A     0     3
+2:      A     0     7
+3:      B     4     0
+4:      B     1     5
+5:      C     4     5
+6:      C     1     9
+
+&gt; DT[, tail(.SD, 2), by = V4]
+       V4    V1    V2
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      A     0     4
+2:      A     0     7
+3:      B     4     8
+4:      B     1     5
+5:      C     1     0
+6:      C     1     9
+
+&gt; DT[, .SD[which.min(V2)], by = V4]
+       V4    V1    V2
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      A     0     3
+2:      B     4     0
+3:      C     1     0
+
+&gt; DT[, `:=`(Grp, .GRP), by = .(V4, V1)][]
+       V4    V1    V2   Grp
+   &lt;char&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;
+1:      A     0     3     1
+2:      A     0     4     1
+3:      A     0     7     1
+4:      B     4     0     2
+5:      B     4     8     2
+6:      B     1     5     3
+7:      C     4     5     4
+8:      C     1     0     5
+9:      C     1     9     5
+
+&gt; DT[, `:=`(Grp, NULL)]
+
+&gt; DT[, .I, by = V4]
+       V4     I
+   &lt;char&gt; &lt;int&gt;
+1:      A     1
+2:      A     2
+3:      A     3
+4:      B     4
+5:      B     5
+6:      B     6
+7:      C     7
+8:      C     8
+9:      C     9
+
+&gt; DT[, .I[1], by = V4]
+       V4    V1
+   &lt;char&gt; &lt;int&gt;
+1:      A     1
+2:      B     4
+3:      C     7
+
+&gt; DT[, .I[c(1, .N)], by = V4]
+       V4    V1
+   &lt;char&gt; &lt;int&gt;
+1:      A     1
+2:      A     3
+3:      B     4
+4:      B     6
+5:      C     7
+6:      C     9
+
+&gt; DT[, .(.(V1)), by = V4]
+       V4     V1
+   &lt;char&gt; &lt;list&gt;
+1:      A  0,0,0
+2:      B  4,4,1
+3:      C  4,1,1
+
+&gt; DT[, .(.(.SD)), by = V4]
+       V4                V1
+   &lt;char&gt;            &lt;list&gt;
+1:      A &lt;data.table[3x2]&gt;
+2:      B &lt;data.table[3x2]&gt;
+3:      C &lt;data.table[3x2]&gt;
+
+&gt; rollup(DT, .(SumV2 = sum(V2)), by = c("V1", "V4"))
+      V1     V4 SumV2
+   &lt;int&gt; &lt;char&gt; &lt;int&gt;
+1:     0      A    14
+2:     4      B     8
+3:     1      B     5
+4:     4      C     5
+5:     1      C     9
+6:     0   &lt;NA&gt;    14
+7:     4   &lt;NA&gt;    13
+8:     1   &lt;NA&gt;    14
+9:    NA   &lt;NA&gt;    41
+
+&gt; rollup(DT, .(SumV2 = sum(V2), .N), by = c("V1", "V4"), 
++     id = TRUE)
+   grouping    V1     V4 SumV2     N
+      &lt;int&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:        0     0      A    14     3
+2:        0     4      B     8     2
+3:        0     1      B     5     1
+4:        0     4      C     5     1
+5:        0     1      C     9     2
+6:        1     0   &lt;NA&gt;    14     3
+7:        1     4   &lt;NA&gt;    13     3
+8:        1     1   &lt;NA&gt;    14     3
+9:        3    NA   &lt;NA&gt;    41     9
+
+&gt; cube(DT, .(SumV2 = sum(V2), .N), by = c("V1", "V4"), 
++     id = TRUE)
+    grouping    V1     V4 SumV2     N
+       &lt;int&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;int&gt;
+ 1:        0     0      A    14     3
+ 2:        0     4      B     8     2
+ 3:        0     1      B     5     1
+ 4:        0     4      C     5     1
+ 5:        0     1      C     9     2
+ 6:        1     0   &lt;NA&gt;    14     3
+ 7:        1     4   &lt;NA&gt;    13     3
+ 8:        1     1   &lt;NA&gt;    14     3
+ 9:        2    NA      A    14     3
+10:        2    NA      B    13     3
+11:        2    NA      C    14     3
+12:        3    NA   &lt;NA&gt;    41     9
+
+&gt; groupingsets(DT, .(SumV2 = sum(V2), .N), by = c("V1", 
++     "V4"), sets = list("V1", c("V1", "V4")), id = TRUE)
+   grouping    V1     V4 SumV2     N
+      &lt;int&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:        1     0   &lt;NA&gt;    14     3
+2:        1     4   &lt;NA&gt;    13     3
+3:        1     1   &lt;NA&gt;    14     3
+4:        0     0      A    14     3
+5:        0     4      B     8     2
+6:        0     1      B     5     1
+7:        0     4      C     5     1
+8:        0     1      C     9     2
+
+&gt; fwrite(DT, "DT.csv")
+
+&gt; fwrite(DT, "DT.txt", sep = "\t")
+
+&gt; fwrite(setDT(list(0, list(1:5))), "DT2.csv")
+
+&gt; fread("DT.csv")
+       V4    V1    V2
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      A     0     3
+2:      A     0     4
+3:      A     0     7
+4:      B     4     0
+5:      B     4     8
+6:      B     1     5
+7:      C     4     5
+8:      C     1     0
+9:      C     1     9
+
+&gt; fread("DT.txt", sep = "\t")
+       V4    V1    V2
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      A     0     3
+2:      A     0     4
+3:      A     0     7
+4:      B     4     0
+5:      B     4     8
+6:      B     1     5
+7:      C     4     5
+8:      C     1     0
+9:      C     1     9
+
+&gt; fread("DT.csv", select = c("V1", "V4"))
+      V1     V4
+   &lt;int&gt; &lt;char&gt;
+1:     0      A
+2:     0      A
+3:     0      A
+4:     4      B
+5:     4      B
+6:     1      B
+7:     4      C
+8:     1      C
+9:     1      C
+
+&gt; fread("DT.csv", drop = "V4")
+      V1    V2
+   &lt;int&gt; &lt;int&gt;
+1:     0     3
+2:     0     4
+3:     0     7
+4:     4     0
+5:     4     8
+6:     1     5
+7:     4     5
+8:     1     0
+9:     1     9
+
+&gt; rbindlist(lapply(c("DT.csv", "DT.csv"), fread))
+        V4    V1    V2
+    &lt;char&gt; &lt;int&gt; &lt;int&gt;
+ 1:      A     0     3
+ 2:      A     0     4
+ 3:      A     0     7
+ 4:      B     4     0
+ 5:      B     4     8
+ 6:      B     1     5
+ 7:      C     4     5
+ 8:      C     1     0
+ 9:      C     1     9
+10:      A     0     3
+11:      A     0     4
+12:      A     0     7
+13:      B     4     0
+14:      B     4     8
+15:      B     1     5
+16:      C     4     5
+17:      C     1     0
+18:      C     1     9
+
+&gt; file.remove(c("DT.csv", "DT.txt", "DT2.csv"))
+[1] TRUE TRUE TRUE
+
+&gt; melt(DT, id.vars = "V4")
+        V4 variable value
+    &lt;char&gt;   &lt;fctr&gt; &lt;int&gt;
+ 1:      A       V1     0
+ 2:      A       V1     0
+ 3:      A       V1     0
+ 4:      B       V1     4
+ 5:      B       V1     4
+ 6:      B       V1     1
+ 7:      C       V1     4
+ 8:      C       V1     1
+ 9:      C       V1     1
+10:      A       V2     3
+11:      A       V2     4
+12:      A       V2     7
+13:      B       V2     0
+14:      B       V2     8
+15:      B       V2     5
+16:      C       V2     5
+17:      C       V2     0
+18:      C       V2     9
+
+&gt; mDT &lt;- melt(DT, id.vars = "V4", measure.vars = c("V1", 
++     "V2"), variable.name = "Variable", value.name = "Value")
+
+&gt; dcast(mDT, V4 ~ Variable)
+Using 'Value' as value column. Use 'value.var' to override
+Key: &lt;V4&gt;
+       V4    V1    V2
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      A     3     3
+2:      B     3     3
+3:      C     3     3
+
+&gt; dcast(mDT, V4 ~ Variable, fun.aggregate = sum)
+Using 'Value' as value column. Use 'value.var' to override
+Key: &lt;V4&gt;
+       V4    V1    V2
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      A     0    14
+2:      B     9    13
+3:      C     6    14
+
+&gt; dcast(mDT, V4 ~ Value &gt; 5)
+Using 'Value' as value column. Use 'value.var' to override
+Key: &lt;V4&gt;
+       V4 FALSE  TRUE
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      A     5     1
+2:      B     5     1
+3:      C     5     1
+
+&gt; split(DT, by = "V4")
+$A
+       V4    V1    V2
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      A     0     3
+2:      A     0     4
+3:      A     0     7
+
+$B
+       V4    V1    V2
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      B     4     0
+2:      B     4     8
+3:      B     1     5
+
+$C
+       V4    V1    V2
+   &lt;char&gt; &lt;int&gt; &lt;int&gt;
+1:      C     4     5
+2:      C     1     0
+3:      C     1     9
+
+
+&gt; vec &lt;- c("A:a", "B:b", "C:c")
+
+&gt; tstrsplit(vec, split = ":", keep = 2)
+[[1]]
+[1] "a" "b" "c"
+
+
+&gt; setDT(tstrsplit(vec, split = ":"))[]
+       V1     V2
+   &lt;char&gt; &lt;char&gt;
+1:      A      a
+2:      B      b
+3:      C      c
+
+&gt; tables()
+      NAME NROW NCOL MB              COLS    KEY
+1:    code  928    2  0        chunk,line [NULL]
+2:      DT    9    3  0          V4,V1,V2 [NULL]
+3: dt_code  416    2  0        chunk,line [NULL]
+4:     mDT   18    3  0 V4,Variable,Value [NULL]
+Total: 0MB using type_size
+
+&gt; getDTthreads()
+[1] 2
+
+&gt; shift(1:10, n = 1, fill = NA, type = "lag")
+ [1] NA  1  2  3  4  5  6  7  8  9
+
+&gt; shift(1:10, n = 1:2, fill = NA, type = "lag")
+[[1]]
+ [1] NA  1  2  3  4  5  6  7  8  9
+
+[[2]]
+ [1] NA NA  1  2  3  4  5  6  7  8
+
+
+&gt; shift(1:10, n = 1, fill = NA, type = "lead")
+ [1]  2  3  4  5  6  7  8  9 10 NA
+
+&gt; rleid(rep(c("a", "b", "a"), each = 3))
+[1] 1 1 1 2 2 2 3 3 3
+
+&gt; rleid(rep(c("a", "b", "a"), each = 3), prefix = "G")
+[1] "G1" "G1" "G1" "G2" "G2" "G2" "G3" "G3" "G3"
+
+&gt; x &lt;- 1:10
+
+&gt; fcase(x%%6 == 0, "fizz buzz", x%%2 == 0, "fizz", x%%3 == 
++     0, "buzz", default = NA)
+ [1] NA          "fizz"      "buzz"      "fizz"      NA          "fizz buzz"
+ [7] NA          "fizz"      "buzz"      "fizz"     
+
+&gt; x &lt;- c(-3:3, NA)
+
+&gt; fifelse(test = x &lt; 0, yes = "neg", no = "pos", na = "NA")
+[1] "neg" "neg" "neg" "pos" "pos" "pos" "pos" "NA" 
+
+&gt; x &lt;- data.table(Id = c("A", "B", "C", "C"), X1 = c(1, 
++     3, 5, 7), XY = c("x2", "x4", "x6", "x8"), key = "Id")
+
+&gt; y &lt;- data.table(Id = c("A", "B", "B", "D"), Y1 = c(1, 
++     3, 5, 7), XY = c("y1", "y3", "y5", "y7"), key = "Id")
+
+&gt; y[x, on = "Id"]
+Key: &lt;Id&gt;
+       Id    Y1     XY    X1   i.XY
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     y1     1     x2
+2:      B     3     y3     3     x4
+3:      B     5     y5     3     x4
+4:      C    NA   &lt;NA&gt;     5     x6
+5:      C    NA   &lt;NA&gt;     7     x8
+
+&gt; merge(x, y, all.x = TRUE, by = "Id")
+Key: &lt;Id&gt;
+       Id    X1   XY.x    Y1   XY.y
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     x2     1     y1
+2:      B     3     x4     3     y3
+3:      B     3     x4     5     y5
+4:      C     5     x6    NA   &lt;NA&gt;
+5:      C     7     x8    NA   &lt;NA&gt;
+
+&gt; y[x]
+Key: &lt;Id&gt;
+       Id    Y1     XY    X1   i.XY
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     y1     1     x2
+2:      B     3     y3     3     x4
+3:      B     5     y5     3     x4
+4:      C    NA   &lt;NA&gt;     5     x6
+5:      C    NA   &lt;NA&gt;     7     x8
+
+&gt; x[y, on = "Id"]
+Key: &lt;Id&gt;
+       Id    X1     XY    Y1   i.XY
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     x2     1     y1
+2:      B     3     x4     3     y3
+3:      B     3     x4     5     y5
+4:      D    NA   &lt;NA&gt;     7     y7
+
+&gt; merge(x, y, all.y = TRUE, by = "Id")
+Key: &lt;Id&gt;
+       Id    X1   XY.x    Y1   XY.y
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     x2     1     y1
+2:      B     3     x4     3     y3
+3:      B     3     x4     5     y5
+4:      D    NA   &lt;NA&gt;     7     y7
+
+&gt; x[y]
+Key: &lt;Id&gt;
+       Id    X1     XY    Y1   i.XY
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     x2     1     y1
+2:      B     3     x4     3     y3
+3:      B     3     x4     5     y5
+4:      D    NA   &lt;NA&gt;     7     y7
+
+&gt; x[y, on = "Id", nomatch = 0]
+Key: &lt;Id&gt;
+       Id    X1     XY    Y1   i.XY
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     x2     1     y1
+2:      B     3     x4     3     y3
+3:      B     3     x4     5     y5
+
+&gt; merge(x, y)
+Key: &lt;Id&gt;
+       Id    X1   XY.x    Y1   XY.y
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     x2     1     y1
+2:      B     3     x4     3     y3
+3:      B     3     x4     5     y5
+
+&gt; x[y, nomatch = 0]
+Key: &lt;Id&gt;
+       Id    X1     XY    Y1   i.XY
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     x2     1     y1
+2:      B     3     x4     3     y3
+3:      B     3     x4     5     y5
+
+&gt; merge(x, y, all = TRUE, by = "Id")
+Key: &lt;Id&gt;
+       Id    X1   XY.x    Y1   XY.y
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     x2     1     y1
+2:      B     3     x4     3     y3
+3:      B     3     x4     5     y5
+4:      C     5     x6    NA   &lt;NA&gt;
+5:      C     7     x8    NA   &lt;NA&gt;
+6:      D    NA   &lt;NA&gt;     7     y7
+
+&gt; unique(x[y$Id, on = "Id", nomatch = 0])
+Key: &lt;Id&gt;
+       Id    X1     XY
+   &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     x2
+2:      B     3     x4
+
+&gt; unique(x[y$Id, nomatch = 0])
+Key: &lt;Id&gt;
+       Id    X1     XY
+   &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     x2
+2:      B     3     x4
+
+&gt; x[!y, on = "Id"]
+Key: &lt;Id&gt;
+       Id    X1     XY
+   &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      C     5     x6
+2:      C     7     x8
+
+&gt; x[!y]
+Key: &lt;Id&gt;
+       Id    X1     XY
+   &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      C     5     x6
+2:      C     7     x8
+
+&gt; x[y, .(Id, X1, i.XY)]
+Key: &lt;Id&gt;
+       Id    X1   i.XY
+   &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      A     1     y1
+2:      B     3     y3
+3:      B     3     y5
+4:      D    NA     y7
+
+&gt; x[y, .(Id, x.XY, i.XY)]
+Key: &lt;Id&gt;
+       Id   x.XY   i.XY
+   &lt;char&gt; &lt;char&gt; &lt;char&gt;
+1:      A     x2     y1
+2:      B     x4     y3
+3:      B     x4     y5
+4:      D   &lt;NA&gt;     y7
+
+&gt; y[x, .(X1Y1 = sum(Y1) * X1), by = .EACHI]
+Key: &lt;Id&gt;
+       Id  X1Y1
+   &lt;char&gt; &lt;int&gt;
+1:      A     1
+2:      B    24
+3:      C    NA
+4:      C    NA
+
+&gt; y[x, `:=`(SqX1, i.X1^2)]
+
+&gt; y[, `:=`(SqX1, x[.BY, X1^2, on = "Id"]), by = Id]
+
+&gt; y[, `:=`(SqX1, NULL)]
+
+&gt; x[, `:=`(y, .(.(y[.BY, on = "Id"]))), by = Id]
+
+&gt; x[, `:=`(y, NULL)]
+
+&gt; cols &lt;- c("NewXY", "NewX1")
+
+&gt; icols &lt;- paste0("i.", c("XY", "X1"))
+
+&gt; y[x, `:=`((cols), mget(icols))]
+
+&gt; y[, `:=`((cols), NULL)]
+
+&gt; z &lt;- data.table(ID = "C", Z1 = 5:9, Z2 = paste0("z", 
++     5:9))
+
+&gt; x[, `:=`(X2, paste0("x", X1))]
+
+&gt; z
+       ID    Z1     Z2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt;
+1:      C     5     z5
+2:      C     6     z6
+3:      C     7     z7
+4:      C     8     z8
+5:      C     9     z9
+
+&gt; x
+Key: &lt;Id&gt;
+       Id    X1     XY     X2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt;
+1:      A     1     x2     x1
+2:      B     3     x4     x3
+3:      C     5     x6     x5
+4:      C     7     x8     x7
+
+&gt; x[z, on = "X1 == Z1"]
+       Id    X1     XY     X2     ID     Z2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5      C     z5
+2:   &lt;NA&gt;     6   &lt;NA&gt;   &lt;NA&gt;      C     z6
+3:      C     7     x8     x7      C     z7
+4:   &lt;NA&gt;     8   &lt;NA&gt;   &lt;NA&gt;      C     z8
+5:   &lt;NA&gt;     9   &lt;NA&gt;   &lt;NA&gt;      C     z9
+
+&gt; x[z, on = .(X1 == Z1)]
+       Id    X1     XY     X2     ID     Z2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5      C     z5
+2:   &lt;NA&gt;     6   &lt;NA&gt;   &lt;NA&gt;      C     z6
+3:      C     7     x8     x7      C     z7
+4:   &lt;NA&gt;     8   &lt;NA&gt;   &lt;NA&gt;      C     z8
+5:   &lt;NA&gt;     9   &lt;NA&gt;   &lt;NA&gt;      C     z9
+
+&gt; x[z, on = .(Id == ID, X1 == Z1)]
+       Id    X1     XY     X2     Z2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5     z5
+2:      C     6   &lt;NA&gt;   &lt;NA&gt;     z6
+3:      C     7     x8     x7     z7
+4:      C     8   &lt;NA&gt;   &lt;NA&gt;     z8
+5:      C     9   &lt;NA&gt;   &lt;NA&gt;     z9
+
+&gt; x[z, on = .(Id == ID, X1 &lt;= Z1)]
+       Id    X1     XY     X2     Z2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5     z5
+2:      C     6     x6     x5     z6
+3:      C     7     x6     x5     z7
+4:      C     7     x8     x7     z7
+5:      C     8     x6     x5     z8
+6:      C     8     x8     x7     z8
+7:      C     9     x6     x5     z9
+8:      C     9     x8     x7     z9
+
+&gt; x[z, on = .(Id == ID, X1 &gt; Z1)]
+       Id    X1     XY     X2     Z2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x8     x7     z5
+2:      C     6     x8     x7     z6
+3:      C     7   &lt;NA&gt;   &lt;NA&gt;     z7
+4:      C     8   &lt;NA&gt;   &lt;NA&gt;     z8
+5:      C     9   &lt;NA&gt;   &lt;NA&gt;     z9
+
+&gt; x[z, on = .(X1 &lt; Z1), allow.cartesian = TRUE]
+        Id    X1     XY     X2     ID     Z2
+    &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt; &lt;char&gt; &lt;char&gt;
+ 1:      A     5     x2     x1      C     z5
+ 2:      B     5     x4     x3      C     z5
+ 3:      A     6     x2     x1      C     z6
+ 4:      B     6     x4     x3      C     z6
+ 5:      C     6     x6     x5      C     z6
+ 6:      A     7     x2     x1      C     z7
+ 7:      B     7     x4     x3      C     z7
+ 8:      C     7     x6     x5      C     z7
+ 9:      A     8     x2     x1      C     z8
+10:      B     8     x4     x3      C     z8
+11:      C     8     x6     x5      C     z8
+12:      C     8     x8     x7      C     z8
+13:      A     9     x2     x1      C     z9
+14:      B     9     x4     x3      C     z9
+15:      C     9     x6     x5      C     z9
+16:      C     9     x8     x7      C     z9
+
+&gt; x[z, on = .(Id == ID, X1 == Z1), roll = "nearest"]
+Key: &lt;Id&gt;
+       Id    X1     XY     X2     Z2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5     z5
+2:      C     6     x6     x5     z6
+3:      C     7     x8     x7     z7
+4:      C     8     x8     x7     z8
+5:      C     9     x8     x7     z9
+
+&gt; setkey(x, Id, X1)
+
+&gt; x[.("C", 5:9), roll = "nearest"]
+Key: &lt;Id, X1&gt;
+       Id    X1     XY     X2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5
+2:      C     6     x6     x5
+3:      C     7     x8     x7
+4:      C     8     x8     x7
+5:      C     9     x8     x7
+
+&gt; x[.("C", 5:9), roll = Inf]
+       Id    X1     XY     X2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5
+2:      C     6     x6     x5
+3:      C     7     x8     x7
+4:      C     8     x8     x7
+5:      C     9     x8     x7
+
+&gt; x[.("C", 5:9), roll = 0.5]
+       Id    X1     XY     X2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5
+2:      C     6   &lt;NA&gt;   &lt;NA&gt;
+3:      C     7     x8     x7
+4:      C     8   &lt;NA&gt;   &lt;NA&gt;
+5:      C     9   &lt;NA&gt;   &lt;NA&gt;
+
+&gt; x[.("C", 5:9), roll = Inf, rollends = c(FALSE, TRUE)]
+       Id    X1     XY     X2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5
+2:      C     6     x6     x5
+3:      C     7     x8     x7
+4:      C     8     x8     x7
+5:      C     9     x8     x7
+
+&gt; x[.("C", 5:9), roll = Inf, rollends = c(FALSE, FALSE)]
+       Id    X1     XY     X2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5
+2:      C     6     x6     x5
+3:      C     7     x8     x7
+4:      C     8   &lt;NA&gt;   &lt;NA&gt;
+5:      C     9   &lt;NA&gt;   &lt;NA&gt;
+
+&gt; x[.("C", 5:9), roll = -Inf]
+       Id    X1     XY     X2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5
+2:      C     6     x8     x7
+3:      C     7     x8     x7
+4:      C     8   &lt;NA&gt;   &lt;NA&gt;
+5:      C     9   &lt;NA&gt;   &lt;NA&gt;
+
+&gt; x[.("C", 5:9), roll = -0.5]
+       Id    X1     XY     X2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5
+2:      C     6   &lt;NA&gt;   &lt;NA&gt;
+3:      C     7     x8     x7
+4:      C     8   &lt;NA&gt;   &lt;NA&gt;
+5:      C     9   &lt;NA&gt;   &lt;NA&gt;
+
+&gt; x[.("C", 5:9), roll = -Inf, rollends = c(TRUE, FALSE)]
+       Id    X1     XY     X2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5
+2:      C     6     x8     x7
+3:      C     7     x8     x7
+4:      C     8   &lt;NA&gt;   &lt;NA&gt;
+5:      C     9   &lt;NA&gt;   &lt;NA&gt;
+
+&gt; x[.("C", 5:9), roll = -Inf, rollends = c(TRUE, TRUE)]
+       Id    X1     XY     X2
+   &lt;char&gt; &lt;int&gt; &lt;char&gt; &lt;char&gt;
+1:      C     5     x6     x5
+2:      C     6     x8     x7
+3:      C     7     x8     x7
+4:      C     8     x8     x7
+5:      C     9     x8     x7
+
+&gt; CJ(c(2, 1, 1), 3:2)
+Key: &lt;V1, V2&gt;
+      V1    V2
+   &lt;num&gt; &lt;int&gt;
+1:     1     2
+2:     1     2
+3:     1     3
+4:     1     3
+5:     2     2
+6:     2     3
+
+&gt; CJ(c(2, 1, 1), 3:2, sorted = FALSE, unique = TRUE)
+      V1    V2
+   &lt;num&gt; &lt;int&gt;
+1:     2     3
+2:     2     2
+3:     1     3
+4:     1     2
+
+&gt; x &lt;- data.table(1:3)
+
+&gt; y &lt;- data.table(4:6)
+
+&gt; z &lt;- data.table(7:9, 0)
+
+&gt; rbind(x, y)
+      V1
+   &lt;int&gt;
+1:     1
+2:     2
+3:     3
+4:     4
+5:     5
+6:     6
+
+&gt; rbind(x, z, fill = TRUE)
+      V1    V2
+   &lt;int&gt; &lt;int&gt;
+1:     1    NA
+2:     2    NA
+3:     3    NA
+4:     7     0
+5:     8     0
+6:     9     0
+
+&gt; rbindlist(list(x, y), idcol = TRUE)
+     .id    V1
+   &lt;int&gt; &lt;int&gt;
+1:     1     1
+2:     1     2
+3:     1     3
+4:     2     4
+5:     2     5
+6:     2     6
+
+&gt; base::cbind(x, y)
+      V1    V1
+   &lt;int&gt; &lt;int&gt;
+1:     1     4
+2:     2     5
+3:     3     6
+
+&gt; x &lt;- data.table(c(1, 2, 2, 3, 3))
+
+&gt; y &lt;- data.table(c(2, 2, 3, 4, 4))
+
+&gt; fintersect(x, y)
+      V1
+   &lt;num&gt;
+1:     2
+2:     3
+
+&gt; fintersect(x, y, all = TRUE)
+      V1
+   &lt;num&gt;
+1:     2
+2:     2
+3:     3
+
+&gt; fsetdiff(x, y)
+      V1
+   &lt;num&gt;
+1:     1
+
+&gt; fsetdiff(x, y, all = TRUE)
+      V1
+   &lt;num&gt;
+1:     1
+2:     3
+
+&gt; funion(x, y)
+      V1
+   &lt;num&gt;
+1:     1
+2:     2
+3:     3
+4:     4
+
+&gt; funion(x, y, all = TRUE)
+       V1
+    &lt;num&gt;
+ 1:     1
+ 2:     2
+ 3:     2
+ 4:     3
+ 5:     3
+ 6:     2
+ 7:     2
+ 8:     3
+ 9:     4
+10:     4
+
+&gt; fsetequal(x, x[order(-V1), ])
+[1] TRUE
+
+&gt; all.equal(x, x)
+[1] TRUE
+
+&gt; sessionInfo()
+R version 4.6.2 (2026-10-29)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Europe/Paris
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] data.table_1.18.6.1
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.2
+Warning messages:
+1: In dcast.data.table(mDT, V4 ~ Variable) :
+  'fun.aggregate' is NULL, but found duplicate row/column combinations, so defaulting to length(). That is, the variables [V4, Variable] used in 'formula' do not uniquely identify rows in the input 'data'. In such cases, 'fun.aggregate' is used to derive a single representative value for each combination in the output data.table, for example by summing or averaging (fun.aggregate=sum or fun.aggregate=mean, respectively). Check the resulting table for values larger than 1 to see which combinations were not unique. See ?dcast.data.table for more details.
+2: In dcast.data.table(mDT, V4 ~ Value &gt; 5) :
+  'fun.aggregate' is NULL, but found duplicate row/column combinations, so defaulting to length(). That is, the variables [V4, Value] used in 'formula' do not uniquely identify rows in the input 'data'. In such cases, 'fun.aggregate' is used to derive a single representative value for each combination in the output data.table, for example by summing or averaging (fun.aggregate=sum or fun.aggregate=mean, respectively). Check the resulting table for values larger than 1 to see which combinations were not unique. See ?dcast.data.table for more details.</code></pre>
+</details>
+
+
+		
+	</div>
+
+	<div class="pagination">
+		<a href="/post/2021-03-07-comparison-of-different-for-loops-methods-in-parallel-distance-computation-with-r-c-and-openmp/" class="left arrow">&#8592;</a>
+
+		<a href="#" class="top">Top</a>
+	</div>
+</main>
+
+
+        		<footer>
+			<span>
+			&copy; 2020. Made with <a href='https://gohugo.io'>Hugo</a> using the <a href='https://github.com/EmielH/tale-hugo/'>Tale</a> theme.
+			</span>
+		</footer>
+
+    </body>
+</html>
